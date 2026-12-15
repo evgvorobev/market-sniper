@@ -1,0 +1,13 @@
+{
+    "status": "paid",
+    "kind": "service",
+    "payment_id": "yk-0001",
+    "plan": "analysis",
+    "days": 0,
+    "amount": 990,
+    "email": "buyer@mail.ru",
+    "order_url": "https:\/\/market.yandex.ru\/card\/test\/123",
+    "order_note": "Проверить цену",
+    "paid_at": "2026-12-15T05:30:31.802Z",
+    "mailSent": true
+}
