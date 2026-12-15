@@ -1,0 +1,73 @@
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+# Секреты и служебные файлы в браузер не отдаём, даже если их случайно зальют
+# в public_html: config.php читает .env как запасной источник ключей, а private.pem —
+# ключ подписи лицензий (с ним можно выпускать любые ключи). Вложенные .htaccess
+# (api/, api/keys/, api/data/) закрывают эти каталоги отдельно — это второй слой.
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<FilesMatch "\.(pem|key|log|bak|sql|env|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Явная кодировка для JS и CSS. Сервер по умолчанию отдаёт
+# application/javascript без charset, и браузер угадывает кодировку —
+# на кириллице в комментариях это даёт «кракозябры» в консоли.
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .js .css .html .xml .txt
+</IfModule>
+AddType "application/javascript; charset=UTF-8" .js
+AddType "text/css; charset=UTF-8" .css
+
+# Редирект на HTTPS. Если на хостинге ещё нет SSL-сертификата — закомментируйте блок,
+# иначе сайт уйдёт в бесконечный редирект.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Склейка дублей: /index.html → / и www.маркет-снайпер → без www.
+    # Без этого поиск видит две копии одной страницы, а вес ссылок делится.
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+</IfModule>
+
+# Кэширование статики
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+# Базовые заголовки безопасности для статических страниц и API.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# 404 — своя страница (на GitHub Pages её отдаёт 404.html автоматически)
+ErrorDocument 404 /404.html

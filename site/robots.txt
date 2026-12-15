@@ -1,0 +1,15 @@
+﻿User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thanks.html
+# Шаблон отчёта: содержит данные клиента, в поиске не нужен
+Disallow: /report.html
+Disallow: /r/
+
+# Метки рекламы не создают дубли страниц
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&from
+
+Sitemap: https://market-snayper.ru/sitemap.xml
+
+# Основное зеркало сайта для Яндекса
+Host: https://market-snayper.ru

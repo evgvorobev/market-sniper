@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — Маркет-Снайпер</title>
+<meta name="description" content="Какие данные обрабатывает расширение «Маркет-Снайпер» и сайт: расчёт остаётся в браузере, на сервер уходят только данные заказа разбора. Сайт использует Яндекс.Метрику.">
+<meta property="og:title" content="Политика конфиденциальности — Маркет-Снайпер">
+<meta property="og:description" content="Расчёт и настройки хранятся в браузере. На сервер уходят только данные заказа разбора.">
+<meta property="og:image" content="https://market-snayper.ru/img/badge.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://market-snayper.ru/privacy.html">
+<meta property="og:site_name" content="Маркет-Снайпер">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://market-snayper.ru/privacy.html">
+<link rel="stylesheet" href="styles.css?v=20261115">
+<script src="js/metrica.js?v=20261115"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", "name": "Политика конфиденциальности — Маркет-Снайпер", "url": "https://market-snayper.ru/privacy.html", "inLanguage": "ru-RU", "isPartOf": { "@type": "WebSite", "name": "Маркет-Снайпер", "url": "https://market-snayper.ru/" } },
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://market-snayper.ru/" },
+      { "@type": "ListItem", "position": 2, "name": "Политика конфиденциальности", "item": "https://market-snayper.ru/privacy.html" }
+    ] }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="./"><img src="img/icon.png" alt="" width="32" height="32"> Маркет-Снайпер</a>
+    <nav><a href="index.html">На главную</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <h1>Политика конфиденциальности</h1>
+  <p>Дата публикации: 14.11.2026. Расширение «Маркет-Снайпер» и сайт, на котором вы находитесь.</p>
+
+  <h2>1. Какие данные обрабатывает расширение</h2>
+  <p>Расширение работает только на страницах <span class="kbd">market.yandex.ru</span>. Оно читает открытую информацию со страницы: цену товара, старую цену, название магазина и количество предложений. Эти данные не покидают ваш компьютер.</p>
+  <p>Настройки (комиссия, доставка, реклама, схема работы) хранятся локально в браузере через <span class="kbd">chrome.storage.local</span>. Расширение не требует ключа активации. Данные о товарах и результаты расчётов на наш сервер не отправляются.</p>
+  <p>Единственный запрос расширения к нашему серверу — загрузка <span class="kbd">config/selectors.json</span> не чаще одного раза в 12 часов. В нём содержатся только CSS-селекторы для восстановления парсера после изменения вёрстки Маркета. Запрос не содержит адреса открытого товара, настроек или других пользовательских данных; хостинг может видеть технический IP-адрес и сведения о браузере. Если сервер недоступен, расширение использует встроенные селекторы.</p>
+
+  <h2>2. Что уходит на сервер</h2>
+  <p>Расширение не отправляет данные о товарах и расчётах на сервер. Технический запрос за конфигурацией селекторов описан выше. Данные заказа уходят только при заказе услуги «Разбор товара»:</p>
+  <ul>
+    <li>адрес почты — для отправки подтверждения и отчёта;</li>
+    <li>ссылка на товар и комментарий, которые вы сами указали в форме заказа;</li>
+    <li>номер платежа и технический IP-адрес запроса — попадают в журнал платежей.</li>
+  </ul>
+  <p>Мы не собираем историю просмотров на страницах Маркета и не передаём данные третьим лицам. Статистика сайта (Яндекс.Метрика) описана в разделе 3.</p>
+
+  <h2>3. Cookies и аналитика сайта</h2>
+  <p>На сайте подключена Яндекс.Метрика — сервис обезличенной статистики посещений. Она устанавливает cookies и собирает технические данные: адрес страницы, источник перехода, тип браузера и устройства, приблизительный регион, клики по кнопкам. Эти данные нужны только для улучшения сайта и не связываются с вашим заказом или перепиской.</p>
+  <p>Расширение не читает cookies сайтов и не отправляет данные о просматриваемых товарах. Отключить сбор статистики можно в настройках браузера (блокировка сторонних cookies) или через <a href="https://yandex.ru/support/metrica/general/opt-out.html" target="_blank" rel="noopener">отказ от сбора Метрики</a>.</p>
+
+  <h2>4. Права пользователя</h2>
+  <p>Вы можете удалить расширение в любой момент — вместе с ним удаляются все локальные настройки. По запросу на почту из реквизитов удалим журнал, связанный с вашим заказом.</p>
+
+  <h2>5. Контакты</h2>
+  <p>Оператор: самозанятый Воробьев Евгений Александрович, ИНН 422194497805. Почта: <a href="mailto:hello@market-snayper.ru">hello@market-snayper.ru</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html">На главную</a> · <a href="kalkulyator-pribyli.html">Калькулятор прибыли</a> · <a href="offer.html">Оферта</a> · <a href="contact.html">Контакты</a> · <a href="mailto:hello@market-snayper.ru">hello@market-snayper.ru</a></div>
+</footer>
+</body>
+</html>

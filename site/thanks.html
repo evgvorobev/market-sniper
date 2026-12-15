@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ принят — Маркет-Снайпер</title>
+<meta name="description" content="Проверка статуса оплаты разбора товара. После подтверждения заказа отчёт приходит на почту в течение 24 часов.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://market-snayper.ru/thanks.html">
+<link rel="stylesheet" href="styles.css?v=20261122">
+<script src="js/metrica.js?v=20261122"></script>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="./"><img src="img/icon.png" alt="" width="32" height="32"> Маркет-Снайпер</a>
+    <nav><a href="index.html">На главную</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <h1 id="result-title">Проверяем оплату</h1>
+
+  <div class="note" style="margin:18px 0" id="result-message" role="status">
+    Запрашиваем статус заказа у сервера. Это может занять несколько секунд.
+  </div>
+
+  <div id="paid-details" hidden>
+
+  <h2>Что дальше</h2>
+  <ol>
+    <li>Проверьте почту: письмо от «Маркет-Снайпер» с темой «Заказ принят».</li>
+    <li>Если нужно что-то уточнить (ссылка на товар, себестоимость, схема работы) — ответьте на это письмо.</li>
+    <li>В течение 24 часов придёт отчёт: цены конкурентов, расчёт прибыли при разных ценах, рекомендация.</li>
+  </ol>
+
+  <h2>Письмо не пришло?</h2>
+  <p>
+    Проверьте папки «Спам» и «Промоакции»: письмо приходит с адреса <b>hello@market-snayper.ru</b>.
+    Если его нет и там — напишите на <a href="mailto:hello@market-snayper.ru">hello@market-snayper.ru</a>
+    и укажите номер платежа из письма ЮKassa. Ответим в течение 2 часов.
+  </p>
+
+  <h2>Расширение бесплатное</h2>
+  <p>Подписки, ключей и пробных периодов больше нет — скачайте архив и пользуйтесь расчётом прибыли без оплаты.</p>
+  <p>
+    <a class="btn btn-gold" href="download/market-sniper-0.5.2.zip" download>Скачать расширение</a>
+    <a class="btn btn-ghost" href="index.html#install">Инструкция по установке</a>
+  </p>
+
+  <h2>Чек и возврат</h2>
+  <p>Чек самозанятого формируется в приложении «Мой налог» и приходит на почту после оплаты.
+    Если разбор не подошёл — напишите в течение 7 дней, вернём деньги тем же способом.</p>
+
+  <p style="margin-top:24px"><a href="offer.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a> · <a href="kalkulyator-pribyli.html">Калькулятор прибыли</a></p>
+  </div>
+  <p id="result-help" hidden><a class="btn btn-ghost" href="analiz.html#order">Вернуться к заказу</a></p>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Маркет-Снайпер. Самозанятый: Воробьев Евгений Александрович, ИНН 422194497805. <a href="contact.html">Контакты</a> · <a href="mailto:hello@market-snayper.ru">hello@market-snayper.ru</a></div>
+</footer>
+
+<script>
+(function () {
+  var title = document.getElementById('result-title');
+  var message = document.getElementById('result-message');
+  var details = document.getElementById('paid-details');
+  var help = document.getElementById('result-help');
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id') || params.get('payment_id') || '';
+  if (!id) {
+    try { id = sessionStorage.getItem('ms_last_payment') || ''; } catch (e) { /* нет хранилища */ }
+  }
+
+  function fail(text) {
+    title.textContent = 'Оплата не подтверждена';
+    message.textContent = text;
+    help.hidden = false;
+  }
+
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(id)) {
+    fail('Не найден номер платежа. Если вы уже оплатили заказ, напишите нам и приложите подтверждение ЮKassa.');
+    return;
+  }
+
+  var attempts = 0;
+  function check() {
+    fetch('api/pay-status.php?id=' + encodeURIComponent(id), { cache: 'no-store' })
+      .then(function (response) {
+        return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+      })
+      .then(function (result) {
+        var data = result.data;
+        if (result.ok && data.status === 'paid') {
+          title.textContent = 'Спасибо! Заказ оплачен';
+          message.textContent = 'Оплата подтверждена. Подтверждение отправлено на ' + (data.email || 'указанную почту') +
+            '. Отчёт придёт в течение 24 часов.';
+          details.hidden = false;
+          help.hidden = true;
+          try { sessionStorage.removeItem('ms_last_payment'); } catch (e) { /* нет хранилища */ }
+          return;
+        }
+        if (data.status === 'canceled') {
+          fail('Платёж отменён. Деньги за заказ не списаны; можно создать заказ заново.');
+          return;
+        }
+        attempts++;
+        if (attempts < 10) {
+          title.textContent = 'Ожидаем подтверждение оплаты';
+          message.textContent = 'Платёж ещё обрабатывается. Не оплачивайте заказ повторно — проверим статус автоматически.';
+          setTimeout(check, 3000);
+        } else {
+          fail('Сервис пока не подтвердил оплату. Обновите страницу через минуту. Если деньги списаны, напишите нам и укажите номер платежа: ' + id);
+        }
+      })
+      .catch(function () {
+        fail('Не удалось проверить статус. Обновите страницу позже. Если деньги списаны, напишите нам и укажите номер платежа: ' + id);
+      });
+  }
+  check();
+})();
+</script>
+</body>
+</html>
