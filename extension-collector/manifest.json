@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Маркет-Снайпер: сборщик WB и Ozon",
+  "version": "0.1.0",
+  "description": "Собирает цены, доставку и рейтинг конкурентов с открытой страницы Wildberries или Ozon и выгружает CSV для разбора.",
+  "default_locale": "ru",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "*://*.wildberries.ru/*",
+    "*://*.ozon.ru/*"
+  ],
+  "action": {
+    "default_title": "Сборщик конкурентов",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.wildberries.ru/*", "*://*.ozon.ru/*"],
+      "js": ["selectors.js", "collect.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

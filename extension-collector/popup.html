@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сборщик конкурентов</title>
+<style>
+  :root { --navy: #0b1f3a; --line: #24456d; --gold: #f5c451; --text: #e2e8f0; --muted: #9fb3cc; }
+  * { box-sizing: border-box; }
+  body {
+    width: 440px; margin: 0; padding: 14px; background: var(--navy); color: var(--text);
+    font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  .hint { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    background: var(--gold); color: var(--navy);
+  }
+  .btn.secondary { background: transparent; color: #fff; border: 1px solid var(--line); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  label { display: grid; gap: 3px; font-size: 11px; color: var(--muted); }
+  input, select {
+    width: 100%; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line);
+    background: #0a1a30; color: #fff; font: inherit; font-size: 13px;
+  }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 10px 0 0; }
+  legend { font-size: 11px; color: var(--muted); padding: 0 4px; }
+  .list { margin-top: 10px; display: grid; gap: 6px; max-height: 210px; overflow-y: auto; }
+  .item {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center;
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #0a1a30;
+  }
+  .item b { color: #fff; font-size: 13px; }
+  .item span { color: var(--muted); font-size: 11px; }
+  .del { background: transparent; border: 0; color: #ff8b8b; cursor: pointer; font-size: 14px; }
+  .status { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 16px; }
+  .status.is-error { color: #ff8b8b; }
+  .footer { display: flex; gap: 8px; margin-top: 10px; }
+  .footer .btn { flex: 1; }
+  code { font-size: 11px; color: #cfe0f5; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<h1>Сборщик конкурентов WB и Ozon</h1>
+<div class="hint">Откройте выдачу или карточку товара, нажмите «Собрать». Данные снимаются с открытой страницы — никаких запросов к площадке.</div>
+
+<div class="row">
+  <button class="btn" id="collect">Собрать с этой страницы</button>
+  <button class="btn secondary" id="clear">Очистить</button>
+</div>
+<div class="status" id="status"></div>
+
+<fieldset>
+  <legend>Свои цифры для расчёта</legend>
+  <div class="grid">
+    <label>Цена сейчас, ₽<input id="own-price" type="number" min="0" step="1" placeholder="2490"></label>
+    <label>Ставка площадки, %<input id="rate" type="number" min="0" max="90" step="0.5" placeholder="20"></label>
+    <label>Логистика, ₽<input id="logi" type="number" min="0" step="1" placeholder="300"></label>
+    <label>Реклама, ₽<input id="ads" type="number" min="0" step="1" placeholder="150"></label>
+    <label>Себестоимость, ₽<input id="cost" type="number" min="0" step="1" placeholder="1100"></label>
+    <label>Дата сбора<input id="date" type="date"></label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Добавить вручную (если со страницы не собралось)</legend>
+  <div class="grid">
+    <label>Магазин<input id="manual-shop" type="text" placeholder="ИП Иванов"></label>
+    <label>Цена, ₽<input id="manual-price" type="number" min="0" step="1" placeholder="2190"></label>
+    <label>Доставка<input id="manual-delivery" type="text" placeholder="завтра / 2 дня"></label>
+    <label>Ссылка<input id="manual-link" type="url" placeholder="https://"></label>
+  </div>
+  <div class="footer"><button class="btn secondary" id="add">Добавить</button></div>
+</fieldset>
+
+<div class="list" id="list"></div>
+
+<div class="footer">
+  <button class="btn" id="csv">Скачать CSV</button>
+  <button class="btn secondary" id="command">Команда расчёта</button>
+</div>
+<div class="status" id="command-status"></div>
+
+<script src="collect.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
