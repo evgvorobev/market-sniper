@@ -1,0 +1,38 @@
+# Зависимости
+node_modules/
+
+# Секреты и локальные данные
+.env
+.env.*
+*.pem
+*.key
+server/.dev.vars
+server/dev-private.txt
+server/dev-public.txt
+server/wrangler-account.json
+site/api/keys/secrets.php
+site/api/data/*.log
+site/api/data/*.json
+site/api/data/payments/
+
+# Артефакты сборки и прогонов
+dist/
+*.zip
+*.rar
+*.log
+_tmp-*
+_t-*
+_t-*.out
+_secrets_check.txt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Маркетинг и контент — локально, в репозиторий не входят
+promo/
+kwork/
+_inbox/
+store/
